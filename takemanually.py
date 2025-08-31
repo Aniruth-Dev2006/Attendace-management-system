@@ -11,6 +11,14 @@ import time
 import tkinter.ttk as tkk
 import tkinter.font as font
 
+# Custom colors to match main UI
+PRIMARY_COLOR = "#1a1a2e"
+SECONDARY_COLOR = "#16213e"
+ACCENT_COLOR = "#0f3460"
+HIGHLIGHT_COLOR = "#e94560"
+TEXT_COLOR = "#ffffff"
+SUBTEXT_COLOR = "#a8a8a8"
+
 ts = time.time()
 Date = datetime.datetime.fromtimestamp(ts).strftime("%Y_%m_%d")
 timeStamp = datetime.datetime.fromtimestamp(ts).strftime("%H:%M:%S")
@@ -18,14 +26,16 @@ Time = datetime.datetime.fromtimestamp(ts).strftime("%H:%M:%S")
 Hour, Minute, Second = timeStamp.split(":")
 d = {}
 index = 0
+
 ####GUI for manually fill attendance
 def manually_fill():
     global sb
     sb = tk.Tk()
     sb.iconbitmap("AMS.ico")
-    sb.title("Enter subject name...")
-    sb.geometry("580x320")
-    sb.configure(background="snow")
+    sb.title("Manual Attendance - CLASS VISION")
+    sb.geometry("600x400")
+    sb.configure(background=PRIMARY_COLOR)
+    sb.resizable(0, 0)
 
     def err_screen_for_subject():
         def ec_delete():
@@ -33,28 +43,42 @@ def manually_fill():
 
         global ec
         ec = tk.Tk()
-        ec.geometry("300x100")
+        ec.geometry("400x150")
         ec.iconbitmap("AMS.ico")
         ec.title("Warning!!")
-        ec.configure(background="snow")
+        ec.configure(background=PRIMARY_COLOR)
+        
+        # Error icon
+        error_icon = tk.Label(
+            ec,
+            text="⚠️",
+            fg=HIGHLIGHT_COLOR,
+            bg=PRIMARY_COLOR,
+            font=("Arial", 24),
+        ).pack(pady=(20, 10))
+        
         tk.Label(
             ec,
             text="Please enter subject name!!!",
-            fg="red",
-            bg="white",
-            font=("times", 16, " bold "),
+            fg=TEXT_COLOR,
+            bg=PRIMARY_COLOR,
+            font=("Segoe UI", 14, "bold"),
         ).pack()
-        tk.Button(
+        
+        ok_btn = tk.Button(
             ec,
             text="OK",
             command=ec_delete,
-            fg="black",
-            bg="lawn green",
-            width=9,
+            fg=TEXT_COLOR,
+            bg=HIGHLIGHT_COLOR,
+            width=10,
             height=1,
-            activebackground="Red",
-            font=("times", 15, " bold "),
-        ).place(x=90, y=50)
+            activebackground="#c73e1d",
+            font=("Segoe UI", 12, "bold"),
+            relief=tkk.FLAT,
+            cursor="hand2"
+        )
+        ok_btn.pack(pady=20)
 
     def fill_attendance():
 
@@ -68,9 +92,10 @@ def manually_fill():
             sb.destroy()
             MFW = tk.Tk()
             MFW.iconbitmap("AMS.ico")
-            MFW.title("Manually attendance of " + str(subb))
-            MFW.geometry("880x470")
-            MFW.configure(background="snow")
+            MFW.title("Manual Attendance of " + str(subb) + " - CLASS VISION")
+            MFW.geometry("900x600")
+            MFW.configure(background=PRIMARY_COLOR)
+            MFW.resizable(0, 0)
 
             def del_errsc2():
                 errsc2.destroy()
@@ -78,28 +103,42 @@ def manually_fill():
             def err_screen1():
                 global errsc2
                 errsc2 = tk.Tk()
-                errsc2.geometry("330x100")
+                errsc2.geometry("400x150")
                 errsc2.iconbitmap("AMS.ico")
                 errsc2.title("Warning!!")
-                errsc2.configure(background="snow")
+                errsc2.configure(background=PRIMARY_COLOR)
+                
+                # Error icon
+                error_icon = tk.Label(
+                    errsc2,
+                    text="⚠️",
+                    fg=HIGHLIGHT_COLOR,
+                    bg=PRIMARY_COLOR,
+                    font=("Arial", 24),
+                ).pack(pady=(20, 10))
+                
                 tk.Label(
                     errsc2,
                     text="Please enter Student & Enrollment!!!",
-                    fg="red",
-                    bg="white",
-                    font=("times", 16, " bold "),
+                    fg=TEXT_COLOR,
+                    bg=PRIMARY_COLOR,
+                    font=("Segoe UI", 14, "bold"),
                 ).pack()
-                tk.Button(
+                
+                ok_btn = tk.Button(
                     errsc2,
                     text="OK",
                     command=del_errsc2,
-                    fg="black",
-                    bg="lawn green",
-                    width=9,
+                    fg=TEXT_COLOR,
+                    bg=HIGHLIGHT_COLOR,
+                    width=10,
                     height=1,
-                    activebackground="Red",
-                    font=("times", 15, " bold "),
-                ).place(x=90, y=50)
+                    activebackground="#c73e1d",
+                    font=("Segoe UI", 12, "bold"),
+                    relief=tkk.FLAT,
+                    cursor="hand2"
+                )
+                ok_btn.pack(pady=20)
 
             def testVal(inStr, acttyp):
                 if acttyp == "1":  # insert
@@ -107,47 +146,70 @@ def manually_fill():
                         return False
                 return True
 
-            ENR = tk.Label(
-                MFW,
-                text="Enter Enrollment",
-                width=15,
-                height=2,
-                fg="white",
-                bg="blue2",
-                font=("times", 15, " bold "),
+            # Header
+            header_frame = tk.Frame(MFW, bg=SECONDARY_COLOR, height=80)
+            header_frame.pack(fill=tk.X)
+            
+            title_label = tk.Label(
+                header_frame,
+                text=f"📝 Manual Attendance - {subb}",
+                bg=SECONDARY_COLOR,
+                fg=HIGHLIGHT_COLOR,
+                font=("Segoe UI", 20, "bold"),
             )
-            ENR.place(x=30, y=100)
+            title_label.place(x=300, y=25)
+            
+            # Main content frame
+            content_frame = tk.Frame(MFW, bg=PRIMARY_COLOR)
+            content_frame.pack(fill=tk.BOTH, expand=True, padx=40, pady=20)
 
-            STU_NAME = tk.Label(
-                MFW,
-                text="Enter Student name",
-                width=15,
-                height=2,
-                fg="white",
-                bg="blue2",
-                font=("times", 15, " bold "),
+            # Enrollment section
+            ENR = tk.Label(
+                content_frame,
+                text="Enter Enrollment:",
+                bg=PRIMARY_COLOR,
+                fg=TEXT_COLOR,
+                font=("Segoe UI", 14, "bold"),
             )
-            STU_NAME.place(x=30, y=200)
+            ENR.pack(anchor=tk.W, pady=(0, 10))
 
             global ENR_ENTRY
             ENR_ENTRY = tk.Entry(
-                MFW,
-                width=20,
+                content_frame,
+                width=25,
                 validate="key",
-                bg="yellow",
-                fg="red",
-                font=("times", 23, " bold "),
+                bg=SECONDARY_COLOR,
+                fg=TEXT_COLOR,
+                font=("Segoe UI", 14),
+                relief=tkk.FLAT,
+                insertbackground=TEXT_COLOR
             )
             ENR_ENTRY["validatecommand"] = (ENR_ENTRY.register(testVal), "%P", "%d")
-            ENR_ENTRY.place(x=290, y=105)
+            ENR_ENTRY.pack(fill=tk.X, pady=(0, 20), ipady=10)
 
             def remove_enr():
                 ENR_ENTRY.delete(first=0, last=22)
 
-            STUDENT_ENTRY = tk.Entry(
-                MFW, width=20, bg="yellow", fg="red", font=("times", 23, " bold ")
+            # Student name section
+            STU_NAME = tk.Label(
+                content_frame,
+                text="Enter Student Name:",
+                bg=PRIMARY_COLOR,
+                fg=TEXT_COLOR,
+                font=("Segoe UI", 14, "bold"),
             )
-            STUDENT_ENTRY.place(x=290, y=205)
+            STU_NAME.pack(anchor=tk.W, pady=(0, 10))
+
+            STUDENT_ENTRY = tk.Entry(
+                content_frame, 
+                width=25, 
+                bg=SECONDARY_COLOR, 
+                fg=TEXT_COLOR, 
+                font=("Segoe UI", 14),
+                relief=tkk.FLAT,
+                insertbackground=TEXT_COLOR
+            )
+            STUDENT_ENTRY.pack(fill=tk.X, pady=(0, 20), ipady=10)
 
             def remove_student():
                 STUDENT_ENTRY.delete(first=0, last=22)
@@ -198,18 +260,18 @@ def manually_fill():
                 O = "CSV created Successfully"
                 Notifi.configure(
                     text=O,
-                    bg="Green",
-                    fg="white",
-                    width=33,
-                    font=("times", 19, "bold"),
+                    bg=HIGHLIGHT_COLOR,
+                    fg=TEXT_COLOR,
+                    width=35,
+                    font=("Segoe UI", 12, "bold"),
                 )
-                Notifi.place(x=180, y=380)
+                Notifi.place(x=180, y=480)
                 """import csv
                 import tkinter
 
                 root = tkinter.Tk()
                 root.title("Attendance of " + subb)
-                root.configure(background="snow")
+                root.configure(background=PRIMARY_COLOR)
                 with open(csv_name, newline="") as file:
                     reader = csv.reader(file)
                     r = 0
@@ -222,78 +284,100 @@ def manually_fill():
                                 root,
                                 width=13,
                                 height=1,
-                                fg="black",
-                                font=("times", 13, " bold "),
-                                bg="lawn green",
+                                fg=TEXT_COLOR,
+                                font=("Segoe UI", 12, "bold"),
+                                bg=SECONDARY_COLOR,
                                 text=row,
-                                relief=tkinter.RIDGE,
+                                relief=tkk.FLAT,
                             )
                             label.grid(row=r, column=c)
                             c += 1
                         r += 1
                 root.mainloop()"""
 
+            # Notification label
             Notifi = tk.Label(
-                MFW,
-                text="CSV created Successfully",
-                bg="Green",
-                fg="white",
-                width=33,
+                content_frame,
+                text="Ready to enter data...",
+                bg=SECONDARY_COLOR,
+                fg=SUBTEXT_COLOR,
+                width=35,
                 height=2,
-                font=("times", 19, "bold"),
+                font=("Segoe UI", 11),
+                relief=tkk.FLAT,
+                anchor=tk.W
             )
+            Notifi.pack(fill=tk.X, pady=(0, 30), ipady=10)
 
+            # Buttons frame
+            button_frame = tk.Frame(content_frame, bg=PRIMARY_COLOR)
+            button_frame.pack(pady=20)
+
+            # Clear buttons
             c1ear_enroll = tk.Button(
-                MFW,
-                text="Clear",
+                button_frame,
+                text="🗑️ Clear Enrollment",
                 command=remove_enr,
-                fg="black",
-                bg="deep pink",
-                width=10,
+                fg=TEXT_COLOR,
+                bg=ACCENT_COLOR,
+                width=15,
                 height=1,
-                activebackground="Red",
-                font=("times", 15, " bold "),
+                activebackground="#1a4a6b",
+                font=("Segoe UI", 12, "bold"),
+                relief=tkk.FLAT,
+                cursor="hand2"
             )
-            c1ear_enroll.place(x=690, y=100)
+            c1ear_enroll.pack(side=tk.LEFT, padx=(0, 20))
 
             c1ear_student = tk.Button(
-                MFW,
-                text="Clear",
+                button_frame,
+                text="🗑️ Clear Name",
                 command=remove_student,
-                fg="black",
-                bg="deep pink",
-                width=10,
+                fg=TEXT_COLOR,
+                bg=ACCENT_COLOR,
+                width=15,
                 height=1,
-                activebackground="Red",
-                font=("times", 15, " bold "),
+                activebackground="#1a4a6b",
+                font=("Segoe UI", 12, "bold"),
+                relief=tkk.FLAT,
+                cursor="hand2"
             )
-            c1ear_student.place(x=690, y=200)
+            c1ear_student.pack(side=tk.LEFT, padx=(0, 20))
+
+            # Main action buttons
+            action_frame = tk.Frame(content_frame, bg=PRIMARY_COLOR)
+            action_frame.pack(pady=20)
 
             DATA_SUB = tk.Button(
-                MFW,
-                text="Enter Data",
+                action_frame,
+                text="📝 Enter Data",
                 command=enter_data_DB,
-                fg="black",
-                bg="lime green",
-                width=20,
+                fg=TEXT_COLOR,
+                bg=HIGHLIGHT_COLOR,
+                width=18,
                 height=2,
-                activebackground="Red",
-                font=("times", 15, " bold "),
+                activebackground="#c73e1d",
+                font=("Segoe UI", 12, "bold"),
+                relief=tkk.FLAT,
+                cursor="hand2"
             )
-            DATA_SUB.place(x=170, y=300)
+            DATA_SUB.pack(side=tk.LEFT, padx=(0, 20))
 
             MAKE_CSV = tk.Button(
-                MFW,
-                text="Convert to CSV",
+                action_frame,
+                text="📊 Convert to CSV",
                 command=create_csv,
-                fg="black",
-                bg="red",
-                width=20,
+                fg=TEXT_COLOR,
+                bg=ACCENT_COLOR,
+                width=18,
                 height=2,
-                activebackground="Red",
-                font=("times", 15, " bold "),
+                activebackground="#1a4a6b",
+                font=("Segoe UI", 12, "bold"),
+                relief=tkk.FLAT,
+                cursor="hand2"
             )
-            MAKE_CSV.place(x=570, y=300)
+            MAKE_CSV.pack(side=tk.LEFT)
+            
             # TODO remove check sheet
             def attf():
                 import subprocess
@@ -303,48 +387,76 @@ def manually_fill():
                 )
 
             attf = tk.Button(
-                MFW,
-                text="Check Sheets",
+                content_frame,
+                text="📋 Check Sheets",
                 command=attf,
-                fg="black",
-                bg="lawn green",
-                width=12,
+                fg=TEXT_COLOR,
+                bg=ACCENT_COLOR,
+                width=15,
                 height=1,
-                activebackground="Red",
-                font=("times", 14, " bold "),
+                activebackground="#1a4a6b",
+                font=("Segoe UI", 12, "bold"),
+                relief=tkk.FLAT,
+                cursor="hand2"
             )
-            attf.place(x=730, y=410)
+            attf.pack(pady=20)
 
             MFW.mainloop()
 
-    SUB = tk.Label(
-        sb,
-        text="Enter Subject",
-        width=15,
-        height=2,
-        fg="white",
-        bg="blue2",
-        font=("times", 15, " bold "),
+    # Header
+    header_frame = tk.Frame(sb, bg=SECONDARY_COLOR, height=80)
+    header_frame.pack(fill=tk.X)
+    
+    title_label = tk.Label(
+        header_frame,
+        text="📝 Manual Attendance Entry",
+        bg=SECONDARY_COLOR,
+        fg=HIGHLIGHT_COLOR,
+        font=("Segoe UI", 20, "bold"),
     )
-    SUB.place(x=30, y=100)
+    title_label.place(x=180, y=25)
+    
+    # Main content frame
+    content_frame = tk.Frame(sb, bg=PRIMARY_COLOR)
+    content_frame.pack(fill=tk.BOTH, expand=True, padx=40, pady=30)
+
+    # Subject input section
+    SUB = tk.Label(
+        content_frame,
+        text="Subject Name:",
+        bg=PRIMARY_COLOR,
+        fg=TEXT_COLOR,
+        font=("Segoe UI", 14, "bold"),
+    )
+    SUB.pack(anchor=tk.W, pady=(0, 10))
 
     global SUB_ENTRY
 
     SUB_ENTRY = tk.Entry(
-        sb, width=20, bg="yellow", fg="red", font=("times", 23, " bold ")
+        content_frame, 
+        width=25, 
+        bg=SECONDARY_COLOR, 
+        fg=TEXT_COLOR, 
+        font=("Segoe UI", 16),
+        relief=tkk.FLAT,
+        insertbackground=TEXT_COLOR
     )
-    SUB_ENTRY.place(x=250, y=105)
+    SUB_ENTRY.pack(fill=tk.X, pady=(0, 30), ipady=12)
 
+    # Fill attendance button
     fill_manual_attendance = tk.Button(
-        sb,
-        text="Fill Attendance",
+        content_frame,
+        text="�� Fill Attendance",
         command=fill_attendance,
-        fg="white",
-        bg="deep pink",
+        fg=TEXT_COLOR,
+        bg=HIGHLIGHT_COLOR,
         width=20,
         height=2,
-        activebackground="Red",
-        font=("times", 15, " bold "),
+        activebackground="#c73e1d",
+        font=("Segoe UI", 14, "bold"),
+        relief=tkk.FLAT,
+        cursor="hand2"
     )
-    fill_manual_attendance.place(x=250, y=160)
+    fill_manual_attendance.pack(pady=20)
+    
     sb.mainloop()

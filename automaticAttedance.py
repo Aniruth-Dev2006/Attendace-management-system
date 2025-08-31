@@ -11,6 +11,14 @@ import time
 import tkinter.ttk as tkk
 import tkinter.font as font
 
+# Custom colors to match main UI
+PRIMARY_COLOR = "#1a1a2e"
+SECONDARY_COLOR = "#16213e"
+ACCENT_COLOR = "#0f3460"
+HIGHLIGHT_COLOR = "#e94560"
+TEXT_COLOR = "#ffffff"
+SUBTEXT_COLOR = "#a8a8a8"
+
 haarcasecade_path = "haarcascade_frontalface_default.xml"
 trainimagelabel_path = (
     "TrainingImageLabel\\Trainner.yml"
@@ -20,6 +28,7 @@ studentdetail_path = (
     "StudentDetails\\studentdetails.csv"
 )
 attendance_path = "Attendance"
+
 # for choose subject and fill attendance
 def subjectChoose(text_to_speech):
     def FillAttendance():
@@ -40,10 +49,10 @@ def subjectChoose(text_to_speech):
                     e = "Model not found,please train model"
                     Notifica.configure(
                         text=e,
-                        bg="black",
-                        fg="yellow",
+                        bg=HIGHLIGHT_COLOR,
+                        fg=TEXT_COLOR,
                         width=33,
-                        font=("times", 15, "bold"),
+                        font=("Segoe UI", 12, "bold"),
                     )
                     Notifica.place(x=20, y=250)
                     text_to_speech(e)
@@ -137,12 +146,12 @@ def subjectChoose(text_to_speech):
                 m = "Attendance Filled Successfully of " + Subject
                 Notifica.configure(
                     text=m,
-                    bg="black",
-                    fg="yellow",
+                    bg=HIGHLIGHT_COLOR,
+                    fg=TEXT_COLOR,
                     width=33,
-                    relief=RIDGE,
-                    bd=5,
-                    font=("times", 15, "bold"),
+                    relief=FLAT,
+                    bd=0,
+                    font=("Segoe UI", 12, "bold"),
                 )
                 text_to_speech(m)
 
@@ -156,7 +165,7 @@ def subjectChoose(text_to_speech):
 
                 root = tkinter.Tk()
                 root.title("Attendance of " + Subject)
-                root.configure(background="black")
+                root.configure(background=PRIMARY_COLOR)
                 cs = os.path.join(path, fileName)
                 print(cs)
                 with open(cs, newline="") as file:
@@ -171,11 +180,11 @@ def subjectChoose(text_to_speech):
                                 root,
                                 width=10,
                                 height=1,
-                                fg="yellow",
-                                font=("times", 15, " bold "),
-                                bg="black",
+                                fg=TEXT_COLOR,
+                                font=("Segoe UI", 12, "bold"),
+                                bg=SECONDARY_COLOR,
                                 text=row,
-                                relief=tkinter.RIDGE,
+                                relief=FLAT,
                             )
                             label.grid(row=r, column=c)
                             c += 1
@@ -189,36 +198,90 @@ def subjectChoose(text_to_speech):
 
     ###windo is frame for subject chooser
     subject = Tk()
-    # windo.iconbitmap("AMS.ico")
-    subject.title("Subject...")
-    subject.geometry("580x320")
+    subject.title("Take Attendance - CLASS VISION")
+    subject.geometry("700x500")
     subject.resizable(0, 0)
-    subject.configure(background="black")
-    # subject_logo = Image.open("UI_Image/0004.png")
-    # subject_logo = subject_logo.resize((50, 47), Image.ANTIALIAS)
-    # subject_logo1 = ImageTk.PhotoImage(subject_logo)
-    titl = tk.Label(subject, bg="black", relief=RIDGE, bd=10, font=("arial", 30))
-    titl.pack(fill=X)
-    # l1 = tk.Label(subject, image=subject_logo1, bg="black",)
-    # l1.place(x=100, y=10)
-    titl = tk.Label(
-        subject,
-        text="Enter the Subject Name",
-        bg="black",
-        fg="green",
-        font=("arial", 25),
+    subject.configure(background=PRIMARY_COLOR)
+    
+    # Header
+    header_frame = tk.Frame(subject, bg=SECONDARY_COLOR, height=80)
+    header_frame.pack(fill=X)
+    
+    title_label = tk.Label(
+        header_frame,
+        text="📚 Take Automatic Attendance",
+        bg=SECONDARY_COLOR,
+        fg=HIGHLIGHT_COLOR,
+        font=("Segoe UI", 20, "bold"),
     )
-    titl.place(x=160, y=12)
+    title_label.place(x=200, y=25)
+    
+    # Main content frame
+    content_frame = tk.Frame(subject, bg=PRIMARY_COLOR)
+    content_frame.pack(fill=BOTH, expand=True, padx=40, pady=30)
+    
+    # Subject input section
+    sub_label = tk.Label(
+        content_frame,
+        text="Subject Name:",
+        bg=PRIMARY_COLOR,
+        fg=TEXT_COLOR,
+        font=("Segoe UI", 14, "bold"),
+    )
+    sub_label.pack(anchor=W, pady=(0, 10))
+    
+    tx = tk.Entry(
+        content_frame,
+        width=20,
+        bd=0,
+        bg=SECONDARY_COLOR,
+        fg=TEXT_COLOR,
+        relief=FLAT,
+        font=("Segoe UI", 16),
+        insertbackground=TEXT_COLOR
+    )
+    tx.pack(fill=X, pady=(0, 30), ipady=12)
+    
+    # Notification label
     Notifica = tk.Label(
-        subject,
-        text="Attendance filled Successfully",
-        bg="yellow",
-        fg="black",
-        width=33,
+        content_frame,
+        text="Ready to take attendance...",
+        bg=SECONDARY_COLOR,
+        fg=SUBTEXT_COLOR,
+        width=35,
         height=2,
-        font=("times", 15, "bold"),
+        font=("Segoe UI", 11),
+        relief=FLAT,
+        anchor=W
     )
-
+    Notifica.pack(fill=X, pady=(0, 30), ipady=10)
+    
+    # Main action button - Automatic Attendance
+    main_button_frame = tk.Frame(content_frame, bg=PRIMARY_COLOR)
+    main_button_frame.pack(pady=(0, 20))
+    
+    # Automatic Attendance button (Primary action)
+    auto_attendance_btn = tk.Button(
+        main_button_frame,
+        text="🤖 START AUTOMATIC ATTENDANCE",
+        command=FillAttendance,
+        bd=0,
+        font=("Segoe UI", 16, "bold"),
+        bg=HIGHLIGHT_COLOR,
+        fg=TEXT_COLOR,
+        height=3,
+        width=25,
+        relief=FLAT,
+        cursor="hand2",
+        activebackground="#d63384",
+        activeforeground=TEXT_COLOR
+    )
+    auto_attendance_btn.pack(pady=10)
+    
+    # Secondary buttons frame
+    secondary_buttons_frame = tk.Frame(content_frame, bg=PRIMARY_COLOR)
+    secondary_buttons_frame.pack(pady=10)
+    
     def Attf():
         sub = tx.get()
         if sub == "":
@@ -229,55 +292,65 @@ def subjectChoose(text_to_speech):
                 f"Attendance\\{sub}"
             )
 
+    # Button hover effects for responsive behavior
+    def on_enter_check_sheets(event):
+        attf.configure(bg="#2a5a8a", relief=RAISED, bd=2)
+        attf.configure(font=("Segoe UI", 13, "bold"))
+        
+    def on_leave_check_sheets(event):
+        attf.configure(bg=ACCENT_COLOR, relief=FLAT, bd=0)
+        attf.configure(font=("Segoe UI", 12, "bold"))
+        
+    def on_enter_fill_attendance(event):
+        fill_a.configure(bg="#2a5a8a", relief=RAISED, bd=2)
+        fill_a.configure(font=("Segoe UI", 13, "bold"))
+        
+    def on_leave_fill_attendance(event):
+        fill_a.configure(bg=ACCENT_COLOR, relief=FLAT, bd=0)
+        fill_a.configure(font=("Segoe UI", 12, "bold"))
+
+    # Check Sheets button with responsive effects
     attf = tk.Button(
-        subject,
-        text="Check Sheets",
+        secondary_buttons_frame,
+        text="📋 Check Sheets",
         command=Attf,
-        bd=7,
-        font=("times new roman", 15),
-        bg="black",
-        fg="yellow",
+        bd=0,
+        font=("Segoe UI", 12, "bold"),
+        bg=ACCENT_COLOR,
+        fg=TEXT_COLOR,
         height=2,
-        width=10,
-        relief=RIDGE,
-    )
-    attf.place(x=360, y=170)
-
-    sub = tk.Label(
-        subject,
-        text="Enter Subject",
-        width=10,
-        height=2,
-        bg="black",
-        fg="yellow",
-        bd=5,
-        relief=RIDGE,
-        font=("times new roman", 15),
-    )
-    sub.place(x=50, y=100)
-
-    tx = tk.Entry(
-        subject,
         width=15,
-        bd=5,
-        bg="black",
-        fg="yellow",
-        relief=RIDGE,
-        font=("times", 30, "bold"),
+        relief=FLAT,
+        cursor="hand2",
+        activebackground="#2a5a8a",
+        activeforeground=TEXT_COLOR
     )
-    tx.place(x=190, y=100)
+    attf.pack(side=LEFT, padx=(0, 20))
+    
+    # Bind hover events for responsive behavior
+    attf.bind("<Enter>", on_enter_check_sheets)
+    attf.bind("<Leave>", on_leave_check_sheets)
 
+    # Fill Attendance button with responsive effects (Alternative method)
     fill_a = tk.Button(
-        subject,
-        text="Fill Attendance",
+        secondary_buttons_frame,
+        text="📊 Manual Fill",
         command=FillAttendance,
-        bd=7,
-        font=("times new roman", 15),
-        bg="black",
-        fg="yellow",
+        bd=0,
+        font=("Segoe UI", 12, "bold"),
+        bg=ACCENT_COLOR,
+        fg=TEXT_COLOR,
         height=2,
-        width=12,
-        relief=RIDGE,
+        width=15,
+        relief=FLAT,
+        cursor="hand2",
+        activebackground="#2a5a8a",
+        activeforeground=TEXT_COLOR
     )
-    fill_a.place(x=195, y=170)
+    fill_a.pack(side=LEFT)
+    
+    # Bind hover events for responsive behavior
+    fill_a.bind("<Enter>", on_enter_fill_attendance)
+    fill_a.bind("<Leave>", on_leave_fill_attendance)
+    
     subject.mainloop()
